@@ -129,9 +129,9 @@ footer {
     color: #8f8e8e;
 }
 
-.container {
+/* .container {
     min-height: 79vh;
-}
+} */
 
 .category-panel {
     display: flex;
@@ -174,4 +174,26 @@ footer {
     height: 4px;
     background-color: #2874f0;
     border-radius: 5px 5px 0 0;
+}
+
+.scroll_container{
+    position: relative;
+    display: flex;
+    height: 350px;
+}
+.scroll_panel{
+    display: flex;
+    justify-content: center;
+    max-width: 1200px;
+    position: absolute;
+}
+
+.img{
+    display: inline-flex;
+    height: 200px;
+    width: 300px;
+    position: absolute;
+    row-gap: 20px;
+
+
 }
