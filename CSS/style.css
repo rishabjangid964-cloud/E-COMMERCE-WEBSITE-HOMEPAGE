@@ -41,12 +41,13 @@ nav ul li a {
     text-decoration: none;
 }
 
-footer {
-    height: 12vh;
-    background-color: var(--main-bg-color);
-    color: white;
-    font-family: "Roboto", sans-serif;
+nav ul li a:hover {
+    color: rgb(5, 5, 5);
+    text-shadow: #333;
+    font-weight: bold;
+    text-decoration: none;
 }
+
 
 .logo_container {
     display: flex;
@@ -105,9 +106,11 @@ footer {
 
 .arrow {
     color: black;
-    font-size: larger;
 }
 
+.arrow:hover{
+    font-weight: bold;
+}
 .login-btn {
     height: 44px;
     padding: 0 24px;
@@ -155,9 +158,14 @@ footer {
     position: relative;
 }
 
+.cat-icon:hover {
+    transform: scale(1.25);
+}
+
 .cat-icon {
     font-size: 25px;
     margin-bottom: 5px;
+    transition: transform 0.3s ease;
 }
 
 .category p {
@@ -219,4 +227,106 @@ footer {
     .img {
         flex-basis: 85vw;
     }
+}
+
+
+/* Hide scrollbar */
+
+.scroll_panel {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.scroll_panel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Dots container */
+
+.carousel_dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: -85px;
+}
+
+/* Individual dots */
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background-color: #bbb;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+/* Active dot */
+
+.dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background-color: #2874f0;
+}
+
+footer {
+    height: 12vh;
+    background-color: var(--main-bg-color);
+    color: white;
+    font-family: "Roboto", sans-serif;
+}
+
+.container2{
+    min-height: auto;
+}
+
+.categorypanel2{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    height: 85px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    overflow-x: auto;
+}
+
+.category2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+}
+
+.my-icon:hover {
+    transform: scale(1.15);
+}
+
+.my-icon {
+    font-size: 25px;
+    margin-bottom: 5px;
+    transition: transform 0.3s ease;
+}
+
+.category2 p {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+}
+
+.category2.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 70%;
+    height: 4px;
+    background-color: #2874f0;
+    border-radius: 5px 5px 0 0;
 }
