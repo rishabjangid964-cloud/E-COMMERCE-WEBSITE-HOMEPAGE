@@ -5,6 +5,7 @@
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
@@ -17,23 +18,30 @@ header {
 
 nav {
     display: flex;
-    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 8px 4%;
+    min-height: 65px;
 }
 
 
 nav ul {
     display: flex;
-    justify-content: flex-start;
     align-items: center;
-    height: 60px;
-    margin-left: 220px;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
 
 }
 
 nav ul li {
     display: inline;
     list-style: none;
-    padding: 0 23px;
+    padding: 0 ;
 }
 
 nav ul li a {
@@ -56,10 +64,9 @@ nav ul li a:hover {
     background-color: #FFE51F;
     height: 44px;
     width: 130px;
-    border-width: 1.4px;
-    border-radius: 5%;
-    margin-left: 95px;
-    margin-top: 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin: 0;
 
 }
 
@@ -68,13 +75,14 @@ nav ul li a:hover {
     display: flex;
     align-items: center;
     background-color: white;
-    width: 489px;
-    height: 34px;
+    flex: 1;
+    min-width: 0;
+    max-width: 489px;
+    height: 44px;
     padding: 5px 10px;
     border-radius: 30px;
     gap: 10px;
-    margin-top: 6px;
-    margin-left: 110px;
+    margin: 0;
 }
 
 .search-icon {
@@ -84,13 +92,14 @@ nav ul li a:hover {
 
 .search-container input {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
-    font-size: 16px;
-    min-width: 0;
+    font-size: 14px;
 }
 
 .search-btn {
+    flex-shrink: 0;
     background-color: #ffffff;
     color: white;
     border: none;
@@ -108,9 +117,10 @@ nav ul li a:hover {
     color: black;
 }
 
-.arrow:hover{
+.arrow:hover {
     font-weight: bold;
 }
+
 .login-btn {
     height: 44px;
     padding: 0 24px;
@@ -121,10 +131,9 @@ nav ul li a:hover {
     border-radius: 8px;
     cursor: pointer;
     font-size: 15px;
-    position: absolute;
-    top: 12%;
-    right: 394px;
     width: 100px;
+    flex-shrink: 0;
+    position: static;
 }
 
 .login-btn:hover {
@@ -132,8 +141,64 @@ nav ul li a:hover {
     color: #8f8e8e;
 }
 
+@media (max-width: 1000px) {
+
+    nav {
+        gap: 12px;
+        padding: 10px 2%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    .search-container {
+        max-width: none;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .logo_container {
+        grid-column: 1;
+    }
+
+    .login-btn {
+        grid-column: 2;
+    }
+
+    .search-container {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+    }
+
+    nav ul {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 22px;
+        padding: 5px 0;
+    }
+
+    nav ul li {
+        flex-shrink: 0;
+    }
+
+}
+
 .container {
-    min-height: auto;
+    max-height: auto;
 }
 
 .category-panel {
@@ -279,11 +344,11 @@ footer {
     font-family: "Roboto", sans-serif;
 }
 
-.container2{
+.container2 {
     min-height: auto;
 }
 
-.categorypanel2{
+.categorypanel2 {
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -329,4 +394,62 @@ footer {
     height: 4px;
     background-color: #2874f0;
     border-radius: 5px 5px 0 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    nav {
+        gap: 12px;
+        padding: 10px 2%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    .search-container {
+        max-width: none;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .logo_container {
+        grid-column: 1;
+    }
+
+    .login-btn {
+        grid-column: 2;
+    }
+
+    .search-container {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+    }
+
+    nav ul {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 22px;
+        padding: 5px 0;
+    }
+
+    nav ul li {
+        flex-shrink: 0;
+    }
+
 }
